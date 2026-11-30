@@ -1,0 +1,581 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Una pequeña sorpresa para Andy ♡</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fredoka:wght@400;500;600&family=Caveat:wght@500;600&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --blue: #91cfe1;
+  --light-blue: #d9eff2;
+  --pink: #f4b8c6;
+  --yellow: #f6df9d;
+  --cream: #fffaf1;
+  --dark-blue: #356c83;
+  --text: #536b75;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  font-family: "DM Sans", sans-serif;
+  color: var(--text);
+  background:
+    radial-gradient(circle at 15% 20%, #ffffff 0 2px, transparent 3px),
+    radial-gradient(circle at 80% 70%, #ffffff 0 2px, transparent 3px),
+    linear-gradient(135deg, #dff2f3, #fce8e8 55%, #fff1d5);
+  background-size: 65px 65px, 90px 90px, cover;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 25px 15px;
+  overflow-x: hidden;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+}
+
+.page {
+  display: none;
+  width: 100%;
+  animation: appear .7s ease;
+}
+
+.page.active {
+  display: flex;
+  justify-content: center;
+}
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(15px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.container {
+  position: relative;
+  width: min(100%, 720px);
+  min-height: 600px;
+  padding: 45px 35px;
+  border: 2px solid rgba(255,255,255,.8);
+  border-radius: 30px;
+  background: rgba(255,250,241,.92);
+  box-shadow: 0 15px 45px rgba(71, 117, 135, .14);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  overflow: hidden;
+}
+
+h1, h2 {
+  font-family: "Fredoka", sans-serif;
+  color: var(--dark-blue);
+  font-weight: 500;
+}
+
+h1 {
+  font-size: clamp(2.2rem, 6vw, 3.3rem);
+  line-height: 1.1;
+}
+
+h2 {
+  font-size: clamp(1.8rem, 5vw, 2.5rem);
+}
+
+.subtitle {
+  margin-top: 12px;
+  font-size: 1rem;
+  line-height: 1.7;
+  max-width: 440px;
+}
+
+.handwritten {
+  font-family: "Caveat", cursive;
+  font-size: 1.6rem;
+  color: #d7839a;
+  margin-top: 12px;
+}
+
+.stitch {
+  display: block;
+  width: min(68vw, 280px);
+  max-height: 290px;
+  object-fit: contain;
+  margin: 18px auto;
+  animation: float 3.5s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0) rotate(-1deg); }
+  50% { transform: translateY(-10px) rotate(1deg); }
+}
+
+.btn {
+  background: var(--blue);
+  color: white;
+  padding: 14px 28px;
+  border-radius: 30px;
+  font-size: 1rem;
+  font-weight: 700;
+  margin-top: 22px;
+  box-shadow: 0 5px 0 #6eafc4;
+  transition: .2s ease;
+}
+
+.btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 0 #6eafc4;
+}
+
+.btn:active {
+  transform: translateY(2px);
+  box-shadow: 0 2px 0 #6eafc4;
+}
+
+.btn-pink {
+  background: var(--pink);
+  box-shadow: 0 5px 0 #d99aaa;
+}
+
+.btn-pink:hover {
+  box-shadow: 0 8px 0 #d99aaa;
+}
+
+.flower {
+  position: absolute;
+  width: clamp(45px, 9vw, 85px);
+  height: auto;
+  object-fit: contain;
+  pointer-events: none;
+  animation: flowerFloat 5s ease-in-out infinite;
+}
+
+.flower.top-left {
+  top: 18px;
+  left: 18px;
+  transform: rotate(-20deg);
+}
+
+.flower.top-right {
+  top: 22px;
+  right: 20px;
+  transform: rotate(18deg);
+  animation-delay: 1s;
+}
+
+.flower.bottom-left {
+  bottom: 18px;
+  left: 20px;
+  transform: rotate(15deg);
+  animation-delay: 2s;
+}
+
+.flower.bottom-right {
+  bottom: 18px;
+  right: 20px;
+  transform: rotate(-15deg);
+  animation-delay: .5s;
+}
+
+@keyframes flowerFloat {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -7px; }
+}
+
+/* PANTALLA DEL SOBRE */
+
+.envelope {
+  width: min(75vw, 280px);
+  height: 180px;
+  margin: 35px auto 10px;
+  position: relative;
+  cursor: pointer;
+  transition: transform .3s ease;
+}
+
+.envelope:hover {
+  transform: scale(1.04);
+}
+
+.envelope-body {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  height: 145px;
+  background: #f3b9c7;
+  border-radius: 8px;
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+  box-shadow: 0 8px 15px rgba(120, 80, 90, .12);
+}
+
+.envelope-flap {
+  position: absolute;
+  top: 35px;
+  width: 100%;
+  height: 100px;
+  background: #e99eaf;
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  transform-origin: top;
+  transition: transform .6s ease;
+  z-index: 2;
+}
+
+.envelope.open .envelope-flap {
+  transform: rotateX(180deg);
+}
+
+.envelope-heart {
+  position: absolute;
+  z-index: 3;
+  top: 90px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 35px;
+}
+
+.envelope-hint {
+  font-family: "Caveat", cursive;
+  font-size: 1.5rem;
+  color: #d7839a;
+}
+
+/* PANTALLA DE LA CARTA */
+
+.letter-container {
+  width: min(100%, 720px);
+  min-height: 600px;
+  padding: 35px 30px;
+}
+
+.letter-paper {
+  position: relative;
+  width: min(100%, 520px);
+  background: #fffdf7;
+  border: 1px solid #f1e3d0;
+  border-radius: 8px;
+  padding: 40px 35px;
+  box-shadow: 0 8px 25px rgba(110, 96, 75, .1);
+  text-align: left;
+  transform: rotate(-.5deg);
+}
+
+.letter-paper::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 18px;
+  height: 100%;
+  border-left: 1px dashed #f2c8ce;
+}
+
+.letter-title {
+  text-align: center;
+  font-family: "Caveat", cursive;
+  font-size: 2.3rem;
+  color: #d7839a;
+  margin-bottom: 22px;
+}
+
+.letter-text {
+  font-size: .98rem;
+  line-height: 1.9;
+  white-space: pre-line;
+  min-height: 170px;
+  padding-left: 8px;
+}
+
+.letter-signature {
+  font-family: "Caveat", cursive;
+  font-size: 1.7rem;
+  color: #d7839a;
+  margin-top: 22px;
+  text-align: right;
+}
+
+.letter-stamp {
+  position: absolute;
+  right: 15px;
+  top: 12px;
+  font-size: 1.4rem;
+}
+
+/* PANTALLA FINAL */
+
+.final-message {
+  font-family: "Caveat", cursive;
+  color: #d7839a;
+  font-size: 1.8rem;
+  margin-top: 5px;
+}
+
+.ohana {
+  font-family: "Fredoka", sans-serif;
+  color: var(--dark-blue);
+  font-size: 1.5rem;
+  margin-top: 18px;
+}
+
+.small-text {
+  font-size: .9rem;
+  line-height: 1.6;
+  margin-top: 8px;
+}
+
+/* CORAZONES FLOTANTES */
+
+.heart {
+  position: fixed;
+  bottom: -30px;
+  font-size: 20px;
+  pointer-events: none;
+  animation: rise 4s linear forwards;
+  z-index: 10;
+}
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(0) rotate(0); }
+  15% { opacity: 1; }
+  to { opacity: 0; transform: translateY(-110vh) rotate(30deg); }
+}
+
+@media (max-width: 520px) {
+  body {
+    padding: 12px;
+  }
+
+  .container {
+    min-height: 580px;
+    padding: 45px 20px;
+    border-radius: 23px;
+  }
+
+  .letter-paper {
+    padding: 35px 22px;
+  }
+
+  .letter-text {
+    font-size: .92rem;
+  }
+
+  .stitch {
+    width: min(70vw, 240px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- BIENVENIDA -->
+<section class="page active" id="welcome">
+  <div class="container">
+
+    <img class="flower top-left" src="hibiscusrosa.PNG" alt="">
+    <img class="flower top-right" src="hibiscusamarilla.PNG" alt="">
+
+    <p class="handwritten">A special delivery for you...</p>
+    <h1>¡Hola, Andy!</h1>
+
+    <p class="subtitle">
+      Parece que alguien ha viajado desde muy lejos
+      para entregarte algo especial...
+    </p>
+
+    <img class="stitch" src="stitchalegre.PNG" alt="Stitch saludando">
+
+    <p class="handwritten">¿Te gustaría descubrirlo?</p>
+
+    <button class="btn" onclick="showPage('envelope')">
+      Descubrir sorpresa ♡
+    </button>
+
+    <img class="flower bottom-left" src="hibiscusazul.PNG" alt="">
+    <img class="flower bottom-right" src="hibiscusrosa.PNG" alt="">
+  </div>
+</section>
+
+
+<!-- ENTREGA DEL SOBRE -->
+<section class="page" id="envelope">
+  <div class="container">
+
+    <img class="flower top-left" src="hibiscusazul.PNG" alt="">
+    <img class="flower bottom-right" src="hibiscusamarilla.PNG" alt="">
+
+    <p class="handwritten">Una pequeña sorpresa...</p>
+    <h2>¡Esto es para ti!</h2>
+
+    <img class="stitch" src="stitchconcarta.PNG" alt="Stitch sosteniendo una carta">
+
+    <p class="subtitle">
+      Stitch tiene algo que quiere entregarte.
+      ¿Te animas a abrirlo?
+    </p>
+
+    <div class="envelope" id="envelopeGraphic"
+         onclick="openEnvelope()" role="button"
+         tabindex="0" aria-label="Abrir sobre">
+      <div class="envelope-body"></div>
+      <div class="envelope-flap"></div>
+      <div class="envelope-heart">♡</div>
+    </div>
+
+    <p class="envelope-hint">Toca el sobre para abrirlo</p>
+
+    <button class="btn btn-pink" onclick="showPage('letter')">
+      Leer mi cartita ♡
+    </button>
+
+  </div>
+</section>
+
+
+<!-- CARTA -->
+<section class="page" id="letter">
+  <div class="container letter-container">
+
+    <img class="flower top-left" src="hibiscusrosa.PNG" alt="">
+    <img class="flower bottom-right" src="hibiscusazul.PNG" alt="">
+
+    <div class="letter-paper">
+      <span class="letter-stamp">✿</span>
+
+      <h2 class="letter-title">Para Andy ♡</h2>
+
+      <!-- ESCRIBE AQUÍ EL CONTENIDO DE TU CARTA -->
+      <div class="letter-text">
+¡Hola, Andy!
+
+Siempre me has parecido una chica muuyy linda, amable, bondadosa y llena de luz para dar a los de su alrededor.
+Agradezco esta oportunidad para acercarme a ti y darte algo personalizado, hecho con cariño y cuidado, así como tú das lo mismo en cada ocasión y rodeas de amor a aquellos que más quieres.
+
+Espero que estas fiestas te traten a ti y a tu familia muy bien, espero sigas cumpliendo más y más sueños y metas este 2027 y te sigas rodeando de amor y luz.
+No dejes que nada apague tu brillo, por más trillado que suene, realmente lo pienso. Te aprecio muchito.
+Espero que esta sorpresa te saque una sonrisa y que disfrutes mucho tu regalito.
+
+      </div>
+
+      <p class="letter-signature">
+        Con mucho cariño, May♡
+      </p>
+    </div>
+
+    <button class="btn" onclick="showPage('goodbye')">
+      Continuar ♡
+    </button>
+
+  </div>
+</section>
+
+
+<!-- DESPEDIDA -->
+<section class="page" id="goodbye">
+  <div class="container">
+
+    <img class="flower top-left" src="hibiscusamarilla.PNG" alt="">
+    <img class="flower top-right" src="hibiscusrosa.PNG" alt="">
+
+    <p class="handwritten">That's all, Andy!</p>
+
+    <img class="stitch" src="stitchamoroso.PNG" alt="Stitch abrazando con cariño">
+
+    <h2>¡Un abrazo para ti!</h2>
+
+    <p class="ohana">Ohana means family ♡</p>
+
+    <p class="small-text">
+      Espero que te haya gustado esta pequeña sorpresa hecha con mucho cariño.
+      ¡Que tengas las mejores fiestas en familia!
+    </p>
+
+    <p class="final-message">Con cariño, siempre ♡</p>
+
+    <button class="btn btn-pink" onclick="makeHearts()">
+      ¡Un abrazo para Stitch!
+    </button>
+
+    <img class="flower bottom-left" src="hibiscusazul.PNG" alt="">
+    <img class="flower bottom-right" src="hibiscusamarilla.PNG" alt="">
+
+  </div>
+</section>
+
+
+<script>
+function showPage(pageId) {
+  document.querySelectorAll(".page").forEach(page => {
+    page.classList.remove("active");
+  });
+
+  document.getElementById(pageId).classList.add("active");
+
+  window.scrollTo({
+    top: 0,
+    behavior: "smooth"
+  });
+
+  if (pageId === "goodbye") {
+    setTimeout(makeHearts, 500);
+  }
+}
+
+function openEnvelope() {
+  const envelope = document.getElementById("envelopeGraphic");
+  envelope.classList.toggle("open");
+}
+
+function makeHearts() {
+  const symbols = ["♡", "♥", "✿", "✨"];
+
+  for (let i = 0; i < 18; i++) {
+    const heart = document.createElement("span");
+
+    heart.className = "heart";
+    heart.textContent =
+      symbols[Math.floor(Math.random() * symbols.length)];
+
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.animationDuration = (3 + Math.random() * 3) + "s";
+    heart.style.fontSize = (16 + Math.random() * 20) + "px";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+      heart.remove();
+    }, 6500);
+  }
+}
+
+// Permite abrir el sobre con Enter o barra espaciadora.
+document.getElementById("envelopeGraphic").addEventListener("keydown", event => {
+  if (event.key === "Enter" || event.key === " ") {
+    event.preventDefault();
+    openEnvelope();
+  }
+});
+</script>
+
+</body>
+</html>
